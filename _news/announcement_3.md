@@ -5,4 +5,4 @@ inline: true
 related_posts: false
 ---
 
-I will give a talk at the SIAM Conference on Imaging Sciences
+I gave a talk at the SIAM Conference on Imaging Sciences
