@@ -1,0 +1,51 @@
+project:
+  type: website
+  output-dir: docs
+  resources:
+    - images/
+
+website:
+  title: "Pavlos Stavrinides"
+  site-url: https://pstavrin.github.io/
+  sidebar:
+    style: floating
+    search: false
+    contents:
+      - href: index.qmd
+        text: Home
+        icon: house-door
+      - href: publications.qmd
+        text: Publications
+        icon: journal-text
+      - href: teaching.qmd
+        text: Teaching
+        icon: mortarboard
+    footer: |
+      ::: {.sidebar-contact}
+
+      ---
+
+      **Contact**
+
+      <i class="bi bi-envelope-fill"></i> [pstavrinides3@gatech.edu](mailto:pstavrinides3@gatech.edu)
+
+      :::
+  #navbar:
+    #left:
+      #- href: index.qmd
+        #text: Home
+      #- href: about.qmd
+        #text: About
+    #search: false
+
+format:
+  html:
+    theme: [lumen, theme.scss]
+    css: styles.css
+    toc: false
+    link-external-newwindow: true
+    grid:
+      sidebar-width: 260px
+      body-width: 1200px
+      margin-width: 50px
+      gutter-width: 1.5rem

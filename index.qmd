@@ -1,0 +1,34 @@
+
+---
+title: "Pavlos Stavrinides"
+image: images/pavlos2.jpg
+about:
+  template: trestles
+  image-shape: rounded
+  image-width: 500px
+  links:
+    - icon: github
+      text: GitHub
+      href: https://github.com/pstavrin
+    - icon: mortarboard-fill
+      text: Google Scholar
+      href: https://scholar.google.com/citations?user=5Pf3t30Gbt8C&hl=en
+---
+
+## About me
+
+I'm a PhD student in Computational Science and Engineering [(CSE)](https://cse.gatech.edu/) at [Georgia Tech](https://www.gatech.edu/), where I'm advised by [Elizabeth Qian](https://www.elizabethqian.com/).
+
+Prior to joining Georgia Tech, I was an undergraduate student at [Caltech](https://www.caltech.edu/) where I obtained my BS in Applied and Computational Mathematics (ACM) from the [department of Computing + Mathematical Sciences](https://www.cms.caltech.edu/). While at Caltech, I worked with [Kostia Zuev](https://www.its.caltech.edu/~zuev/) on a few network-related projects.
+
+## Research interests
+
+My research interests lie at the intersection of 
+applied mathematics, scientific computing, and 
+machine learning. Specifically, I am interested in:
+
+- Gradient flows in probability space
+- Bayesian inverse problems
+- Uncertainty quantification
+- Ensemble Kalman methods
+- Model reduction

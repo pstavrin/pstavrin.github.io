@@ -1,0 +1,43 @@
+/*-- scss:defaults --*/
+
+// My color palette
+$primary-color: #5dceaf;
+$secondary-color: #4472C4;
+$accent-color: #C55A11;
+//$light-color: #F2F5FA;
+$light-color: #FFFFFF;
+$dark-color: #242424;
+$light-blue: #b4dcfa;
+
+// Website colors
+//$body-bg: #FFFFFF;
+$body-bg: #2e3761;
+$body-color: $light-color;
+$primary: $primary-color;
+$secondary: $secondary-color;
+$link-color: $secondary-color;
+
+// Navigation
+//$sidebar-bg: #393F60;
+$sidebar-bg: mix(#FFFFFF, $body-bg, 4.5%);
+$sidebar-fg: $light-color;
+$sidebar-hl: $primary-color;
+
+$navbar-bg: $primary-color;
+$navbar-fg: #FFFFFF;
+
+// Links
+$link-color: #86C8B7;
+$link-hover-color: #B5E5D8;
+$link-decoration: none;
+$link-hover-decoration: underline;
+
+li::marker {
+    color: $primary-color;
+}
+
+/*-- scss:rules --*/
+
+h1, h2, h3, h4 {
+    color: $primary-color;
+}

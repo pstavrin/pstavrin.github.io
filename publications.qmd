@@ -1,0 +1,91 @@
+
+
+---
+title: "Publications"
+---
+
+My papers are listed here and on my [Google Scholar page](https://scholar.google.com/citations?user=5Pf3t30Gbt8C&hl=en).
+
+## Journal Publications
+
+:::: {.publication}
+
+::: {.publication-image}
+
+```{=html}
+<video autoplay loop muted playsinline>
+    <source src="images/publications/ekrmleDarcy.mp4" type="video/mp4">
+</video>
+```
+
+:::
+
+::: {.publication-content}
+
+### An ensemble Kalman approach to randomized maximum likelihood estimation
+
+**Pavlos Stavrinides**, Elizabeth Qian
+
+*To appear: Advances in Computational Mathematics*, 2026.
+
+[arXiv](https://arxiv.org/abs/2507.03207){.pub-button}
+[PDF](https://arxiv.org/pdf/2507.03207){.pub-button}
+[Code](https://github.com/pstavrin/EKRMLE){.pub-button}
+
+:::
+
+::::
+
+
+:::: {.publication}
+
+::: {.publication-image}
+
+![](images/publications/CPN2.png)
+
+:::
+
+::: {.publication-content}
+
+### Breadth, Depth, and Flux of Course-Prerequisite Networks
+
+Konstantin M. Zuev, **Pavlos Stavrinides**
+
+*Network Science*, 2025.
+
+[Journal](https://doi.org/10.1017/nws.2025.10013){.pub-button}
+[arXiv](https://arxiv.org/abs/2506.23510){.pub-button}
+[PDF](https://arxiv.org/pdf/2506.23510){.pub-button}
+[Code](https://github.com/pstavrin/Course-Prerequisite-Networks){.pub-button}
+
+:::
+
+::::
+
+
+:::: {.publication}
+
+::: {.publication-image}
+
+![](images/publications/CPN1.png)
+
+:::
+
+::: {.publication-content}
+
+### Course-Prerequisite Networks for analyzing and understanding academic curricula
+
+**Pavlos Stavrinides**, Konstantin M. Zuev
+
+*Applied Network Science*, 2023.
+
+[Journal](https://doi.org/10.1007/s41109-023-00543-w){.pub-button}
+[arXiv](https://arxiv.org/abs/2210.01269){.pub-button}
+[PDF](https://arxiv.org/pdf/2210.01269){.pub-button}
+[Code](https://github.com/pstavrin/Course-Prerequisite-Networks){.pub-button}
+
+:::
+
+::::
+
+
