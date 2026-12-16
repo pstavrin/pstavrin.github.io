@@ -1,7 +1,7 @@
 
 ---
 title: "Pavlos Stavrinides"
-image: images/pavlos2.jpg
+image: images/pavlos2.JPG
 about:
   template: trestles
   image-shape: rounded
