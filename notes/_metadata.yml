@@ -1,0 +1,14 @@
+author: "Pavlos Stavrinides"
+toc: true
+toc-depth: 3
+toc-title: Contents
+number-sections: true
+html-math-method: mathjax
+
+format:
+  html:
+    grid:
+      sidebar-width: 260px
+      body-width: 860px
+      margin-width: 250px
+      gutter-width: 1.5rem

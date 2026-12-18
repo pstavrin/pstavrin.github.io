@@ -220,3 +220,136 @@ body {
 .teaching-page main li {
     line-height: 1.7;
 }
+
+
+/* Mathematical environments */
+
+.theorem,
+.lemma,
+.proposition,
+.corollary,
+.definition,
+.assumption {
+    background-color: #393F60;
+    border: 2px solid #5dceaf;
+    border-radius: 6px;
+    padding: 1.2rem;
+    margin: 1.5rem 0;
+}
+
+.theorem-title {
+    color: #5dceaf;
+    font-weight: bold;
+}
+
+/* Proof environment */
+
+.proof {
+    background: transparent;
+    border: none;
+    padding: 0;
+    margin: 1.5rem 0;
+}
+
+.proof .proof-title {
+    color: #5dceaf;
+    font-weight: bold;
+    font-style: italic;
+}
+
+
+/* Mathematical notes listing */
+
+/* Mathematical notes listing */
+
+.quarto-listing-default .quarto-post {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    gap: 0.5rem;
+    padding: 1.2rem 0;
+    border-bottom: 1px solid #86C8B7;
+}
+
+/* Note content */
+
+.quarto-listing-default .quarto-post .body {
+    order: 0 !important;
+    width: 100% !important;
+    flex: none !important;
+    text-align: left;
+}
+
+/* Note title */
+
+.quarto-listing-default .listing-title,
+.quarto-listing-default .listing-title a {
+    color: #86C8B7 !important;
+    font-weight: 600;
+    font-size: 1.5rem;
+}
+
+/* Date and metadata */
+
+.quarto-listing-default .quarto-post .metadata {
+    order: 1 !important;
+    width: 100% !important;
+    flex: none !important;
+    text-align: left;
+    font-size: 0.85rem;
+    opacity: 0.75;
+}
+
+/* Category labels */
+
+.quarto-listing-default .listing-category {
+    color: #86C8B7 !important;
+    border-color: #86C8B7 !important;
+    opacity: 1;
+}
+
+/* Note content */
+
+#listing-mathematical-notes .quarto-post .body {
+    order: 0;
+    width: 100%;
+    flex: none;
+    text-align: left;
+}
+
+/* Date and metadata */
+
+#listing-mathematical-notes .quarto-post .metadata {
+    order: 1;
+    width: 100%;
+    flex: none;
+    text-align: left;
+    font-size: 0.85rem;
+    opacity: 0.75;
+}
+
+/* Note titles */
+
+#listing-mathematical-notes .listing-title,
+#listing-mathematical-notes .listing-title a {
+    color: #5dceaf !important;
+    font-size: 1.5rem;
+    font-weight: 600;
+    text-align: left;
+}
+
+/* Category labels */
+
+#listing-mathematical-notes .listing-category {
+    color: #5dceaf;
+    border-color: #5dceaf;
+    opacity: 1;
+}
+
+/* Description */
+
+#listing-mathematical-notes .listing-description {
+    margin-top: 0.6rem;
+    font-size: 1rem;
+    line-height: 1.6;
+}

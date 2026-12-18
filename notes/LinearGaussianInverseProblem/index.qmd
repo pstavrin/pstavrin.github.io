@@ -1,0 +1,236 @@
+---
+title: "Linear Gaussian Inverse Problems"
+subtitle: "Deriving the Gaussian posterior"
+description: "A derivation of the Gaussian posterior using purely Gaussian random vectors."
+date: "2026-12-17"
+categories:
+  - Bayesian inverse problems
+  - Gaussian measures
+---
+
+{{< include ../_macros.qmd >}}
+
+When learning about Bayesian inverse problems, one of the first "real-deal" derivations you encounter is the construction of the Gaussian posterior. Usually, the Gaussian posterior is derived by *completing the square*. In this note, I present how I like to derive the Gaussian posterior, i.e., by relying solely on facts about Gaussian random vectors. This derivation is perhaps more intuitive to newcomers in the field.
+
+## Inverse problem setup
+Consider the inverse problem of recovering an unknown parameter $\bv\in\R^d$ from data $\by\in\R^n$ that follows the measurement model:
+$$
+\begin{align}
+    \by = \bH \bv + \beps,
+\end{align}
+$$ {#eq-IP}
+where $\bH\in\R^{n\times d}$ is a *linear* forward map, and where $\beps\in\R^n$ in @eq-IP represents noise in the data. In this note, we will assume that the noise is centered Gaussian $\beps\sim\mathcal{N}(\bzero,\bGamma)$, for some symmetric positive definite covariance matrix $\bGamma\in\R^{n\times n}$.
+
+To adopt a *Bayesian* perspective for the problem, we endow $\bv$ with a Gaussian prior $\bv\sim\mathcal{N}(\mpr,\Gpr)$ with some prior mean $\mpr\in\R^d$ and symmetric positive definite prior covariance matrix $\Gpr\in\R^{d\times d}$. We also assume that the parameter $\bv$ is independent of the noise $\beps$. Our task is now to *sample* the conditional *posterior* $\bbP(\bv|\by)$ which, in the specific linear Gaussian setting that we are in, takes a Gaussian form.
+
+::: {#thm-gaussian-posterior}
+
+## Gaussian posterior
+
+In the linear Gaussian setting described above,
+the posterior is *Gaussian*, $\bbP(\bv|\by) = \mathcal{N}(\mpos,\Gpos)$, where:
+
+$$
+\begin{align}
+    \Gpos = \left(\bH^\top\bGamma^{-1}\bH + \Gpr^{-1}\right)^{-1}, && \mpos = \Gpos\left(\bH^\top\bGamma^{-1}\by + \Gpr^{-1}\mpr\right).
+\end{align}
+$$
+
+:::
+
+The classical proof for @thm-gaussian-posterior invokes Bayes' theorem, shows that the induced posterior is *Gaussian*, and then completes the square to reveal the expressions for the posterior mean and covariance. Below, I provide a proof that follows this derivation.
+
+:::{.proof}
+
+## via completing the square
+
+Bayes' theorem tells us that the posterior $\bbP(\bv|\by)$ may be decomposed as the product of the *likelihood* $\bbP(\by|\bv)$ and the prior $\bbP(\bv)$. In our setting, we can see from @eq-IP that the likelihood is also Gaussian $\bbP(\by|\bv) = \mathcal{N}(\bH\bv,\bGamma)$, and so the posterior takes the form:
+
+$$
+\begin{align}
+    \bbP(\bv|\by) &\propto \bbP(\by|\bv)\bbP(\bv) \\ &\propto \exp\left(-\frac{1}{2}(\by-\bH\bv)^\top\bGamma^{-1}(\by-\bH\bv)\right)\exp\left(-\frac{1}{2}(\bv-\mpr)^\top\Gpr^{-1}(\bv-\mpr)\right)\\
+    &\propto \exp\left(-\frac{1}{2}(\by-\bH\bv)^\top\bGamma^{-1}(\by-\bH\bv) - \frac{1}{2}(\bv-\mpr)^\top\Gpr^{-1}(\bv-\mpr)\right).
+\end{align}
+$$
+The above expression shows that the posterior is the exponential of a quadratic in $\bv$, hence it is Gaussian $\bbP(\bv|\by)=\mathcal{N}(\mpos,\Gpos)$. To identify the posterior mean and covariance we complete the square. We first obtain an expression for $\Gpos$ by expanding the argument inside the exponential form of $\bbP(\bv|\by)$ and collencting all terms of the form $\bv^\top\bA \bv$. We have:
+
+$$
+\begin{align*}
+        -\frac{1}{2}\bv^\top\bH^\top\bGamma^{-1}\bH\bv - \frac{1}{2}\bv^\top\Gpr^{-1}\bv = -\frac{1}{2}\bv^\top\big(\bH^\top\bGamma^{-1}\bH + \Gpr^{-1}\big)\bv \implies \Gpos^{-1} = \bH^\top\bGamma^{-1}\bH + \Gpr^{-1}.
+\end{align*}
+$$
+For $\mpos$, we can collect all terms of the form $\bv^\top\bz$. We have:
+
+$$
+\begin{align*}
+        \frac{1}{2}\bv^\top\Gpr^{-1}\mpr + \frac{1}{2}\bv^\top\bH^\top\bGamma^{-1}\by = \frac{1}{2}\bv^\top\big(\bH^\top\bGamma^{-1}\by + \Gpr^{-1}\mpr\big) = \frac{1}{2}\bv^\top \Gpos^{-1}\mpos.
+\end{align*}
+$$
+It follows that if we set $\mpos$ as in @thm-gaussian-posterior, then the above expression is validated.
+
+:::
+
+In the remainder of this note, we will prove @thm-gaussian-posterior by working purely with Gaussian random vectors, a path that is (perhaps) more intuitive and highlights the beautiful Gaussian structure of our setting. First, let us recall some facts about Gaussian random vectors.
+
+## Some facts about Gaussian random vectors
+
+A multivariate Gaussian random vector is an *affine transform* of a standard Gaussian random vector. Specifically:
+
+::: {#def-GaussianRVs}
+
+## Gaussian random vector
+
+Fix a vector $\bm\in\R^n$, a matrix $\bC\in \R^{n\times \ell}$, and consider the standard Gaussian random vector $\bZ$ on $\R^\ell$, i.e., $\bZ\sim\mathcal{N}(\bzero, \bI_\ell)$. Then, the vector
+
+$$
+\begin{align*}
+    \bX = \bm + \bC \bZ,
+\end{align*}
+$$
+is a Gaussian random vector on $\R^n$ with mean $\bm$ and covariance $\bC\bC^\top$, i.e., $\bX\sim\mathcal{N}(\bm,\bC\bC^\top)$. To ensure that $\bX$ is nondegenerate (it has density), we must have that $\rank(\bC)=n$. 
+
+:::
+
+@def-GaussianRVs is very powerful, and it will serve as the driving mechanism for our derivation for the Gaussian posterior. It tells us that if we can identify objects as affine transforms of standard Gaussians, then we can immediately deduce Gaussianity and characterize the distribution exactly. We will also need the following result regarding marginalization and conditioning of jointly Gaussian random vectors.
+
+
+
+
+
+::: {#prp-marginal-and-conditioning}
+
+## marginalization & conditioning
+
+Suppose we have the *jointly Gaussian* random vector
+
+$$
+\begin{align*}
+    \begin{bmatrix}
+        \bX\\ \bY
+    \end{bmatrix}\sim \mathcal{N}(\bm,\bSigma) = \mathcal{N}\left(
+    \begin{bmatrix}
+        \bm_\bX \\ \bm_\bY
+    \end{bmatrix}, 
+    \begin{bmatrix}
+        \bSigma_{\bX} & \bSigma_{\bX \bY}\\
+        \bSigma_{\bY\bX} & \bSigma_{\bY}
+    \end{bmatrix}
+    \right).
+\end{align*}
+$$
+Then, it follows that $\bX\sim\mathcal{N}(\bm_\bX, \bSigma_{\bX})$ and $\bY\sim\mathcal{N}(\bm_\bY, \bSigma_{\bY})$. Furthermore, we have that:
+
+$$
+\begin{align*}
+    \bX | \bY &\sim \mathcal{N}\left(\bm_\bX + \bSigma_{\bX\bY}\bSigma_\bY^{-1}(\bY-\bm_\bY), \bSigma_\bX - \bSigma_{\bX\bY}\bSigma_\bY^{-1}\bSigma_{\bY\bX}\right),\\
+    \bY | \bX &\sim \mathcal{N}\left(\bm_\bY + \bSigma_{\bY\bX}\bSigma_\bX^{-1}(\bX-\bm_\bX), \bSigma_\bY - \bSigma_{\bY\bX}\bSigma_\bX^{-1}\bSigma_{\bX\bY}\right).
+\end{align*}
+$$
+
+
+:::
+
+
+
+In what follows, we will use @def-GaussianRVs and @prp-marginal-and-conditioning to prove @thm-gaussian-posterior from first priciples.
+
+
+## Proof of @thm-gaussian-posterior via Gaussian random vectors
+
+First, note that by @def-GaussianRVs, the prior assumption on $\bv\sim\mathcal{N}(\mpr,\Gpr)$ directly implies that
+$$
+\begin{align*}
+    \bv = \mpr + \Gpr^{1/2}\bz, && \bz\sim\mathcal{N}(\bzero,\bI_d).
+\end{align*}
+$$
+Using the above, we can express @eq-IP as:
+$$
+\begin{align*}
+    \by &= \bH\bv + \beps \\
+    &= \bH\big(\mpr + \Gpr^{1/2}\bz\big) + \beps\\
+    &= \bH\mpr + \bH\Gpr^{1/2}\bz + \bGamma^{1/2}\bz_\varepsilon\\
+    &= \bH\mpr + \begin{bmatrix}
+        \bH\Gpr^{1/2} & \bGamma^{1/2}
+    \end{bmatrix}
+    \begin{bmatrix}
+        \bz \\ \bz_\varepsilon
+    \end{bmatrix}, \quad \begin{bmatrix}
+        \bz \\ \bz_\varepsilon
+    \end{bmatrix}\sim\mathcal{N}\left(\bzero, \begin{bmatrix}
+        \bI & \bzero\\
+        \bzero & \bI
+    \end{bmatrix}\right),
+\end{align*}
+$$
+which, by @def-GaussianRVs, directly implies that $\by\sim\mathcal{N}(\bm_\by,\bGamma_\by)$, with:
+$$
+\begin{align*}
+    \bm_\by = \bH\mpr, && \bGamma_\by = \begin{bmatrix}
+        \bH\Gpr^{1/2} & \bGamma^{1/2}
+    \end{bmatrix}
+    \begin{bmatrix}
+        \Gpr^{\top/2}\bH^\top \\ \bGamma^{\top/2}
+    \end{bmatrix} = \bH\Gpr\bH^\top + \bGamma.
+\end{align*}
+$$
+We now construct the random vector
+$$
+\begin{align*}
+    \begin{bmatrix}
+        \bv \\ \by
+    \end{bmatrix} &= \begin{bmatrix}
+        \mpr \\ \bH\mpr
+    \end{bmatrix} + 
+    \begin{bmatrix}
+        \Gpr^{1/2} & \bzero\\
+        \bH\Gpr^{1/2} & \bGamma^{1/2}
+    \end{bmatrix}\begin{bmatrix}
+        \bz \\ \bz_\varepsilon
+    \end{bmatrix},
+\end{align*}
+$$
+which is (evidently) jointly Gaussian and distributed as:
+$$
+\begin{align*}
+     \begin{bmatrix}
+        \bv \\ \by
+    \end{bmatrix} \sim \mathcal{N}\left(\begin{bmatrix}
+        \mpr \\ \bH\mpr
+    \end{bmatrix}, \begin{bmatrix}
+        \Gpr & \Gpr\bH^\top\\
+        \bH\Gpr & \bH\Gpr\bH^\top +\bGamma
+    \end{bmatrix}\right).
+\end{align*}
+$$
+Then, @prp-marginal-and-conditioning immediately fournishes two consequences. First, we establish that the likelihood $\bbP(\by|\bv)$ is Gaussian, and is given by
+$$
+\begin{align*}
+    \bbP(\by|\bv) = \mathcal{N}(\bH\bv,\bGamma),
+\end{align*}
+$$
+as expected. Second, we establish that the *posterior is Gaussian* $\bbP(\bv|\by) = \mathcal{N}(\mpos,\Gpos)$, with the posterior mean and covariance given by
+$$
+\begin{align*}
+    \Gpos &= \Gpr - \Gpr \bH^\top \big(\bH\Gpr\bH^\top + \bGamma\big)^{-1}\bH\Gpr,\\
+    \mpos &= \mpr + \Gpr\bH^\top\big(\bH\Gpr\bH^\top + \bGamma\big)^{-1}(\by - \bH\mpr).
+\end{align*}
+$$
+In principle, we are done; we have established that the posterior is Gaussian and provided expressions for the posterior mean and covariance. However, the expressions shown above do not match the ones appearing in @thm-gaussian-posterior. With a little Woodbury magic, we can actually show that the two sets of expressions are equivalent. First, by direct application of the Woodbury identity, we can write:
+$$
+\begin{align*}
+    \Gpos &= \Gpr -\Gpr\bH^\top\big(\bH\Gpr\bH^\top+\bGamma\big)^{-1}\bH\Gpr = \big(\bH^\top\bGamma^{-1}\bH + \Gpr^{-1}\big)^{-1}.
+\end{align*}
+$$
+For the posterior mean, we massage
+$$
+\begin{align*}
+    \mpos &= \mpr  +\Gpr\bH^\top\big(\bH\Gpr\bH^\top+\bGamma\big)^{-1}(\by-\bH\mpr)\\
+    &= \Gpr\bH^\top\big(\bH\Gpr\bH^\top+\bGamma\big)^{-1}\by + \big(\bI-\Gpr\bH^\top\big(\bH\Gpr\bH^\top+\bGamma\big)^{-1}\bH\big)\mpr\\
+    &= \Gpr\bH^\top\big(\bGamma^{-1}-\bGamma^{-1}\bH\big(\bH^\top\bGamma^{-1}\bH + \Gpr\big)^{-1}\bH^\top\bGamma^{-1}\big)\by + \big(\bI + \Gpr\bH^\top\bGamma^{-1}\bH\big)\mpr\\
+    &= \Gpr\big(\bI - \bH^\top\bGamma^{-1}\bH\big(\bH^\top\bGamma^{-1}\bH + \Gpr^{-1}\big)^{-1}\big)\bH^\top\bGamma^{-1}\by + \big(\Gpr\big(\Gpr^{-1} + \bH^\top\bGamma^{-1}\bH\big)\big)^{-1}\mpr\\
+    &= \Gpr\big(\bI + \bH^\top\bGamma^{-1}\bH\Gpr\big)^{-1}\bH^\top\bGamma^{-1}\by + \Gpos \Gpr^{-1}\mpr\\
+    &=\Gpos\bH^\top\bGamma^{-1}\by + \Gpos\Gpr^{-1}\mpr \\
+    &= \Gpos\big(\bH^\top\bGamma^{-1}\by + \Gpr^{-1}\mpr\big).
+\end{align*}
+$$
+We have thus provided a proof for @thm-gaussian-posterior (matching the exact expressions for the mean and covariance) by working purely with Gaussian random vectors.

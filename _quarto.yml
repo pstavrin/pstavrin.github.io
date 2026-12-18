@@ -1,6 +1,10 @@
 project:
   type: website
   output-dir: docs
+  render: 
+    - "*.qmd"
+    - "notes/**/*.qmd"
+    - "!docs/**"
   resources:
     - images/
 
@@ -20,6 +24,9 @@ website:
       - href: teaching.qmd
         text: Teaching
         icon: mortarboard
+      - href: notes.qmd
+        text: Notes
+        icon: journal-code
     footer: |
       ::: {.sidebar-contact}
 

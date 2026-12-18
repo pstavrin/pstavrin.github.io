@@ -1,0 +1,22 @@
+---
+title: "Notes on various topics"
+format:
+  html:
+    page-layout: article
+    grid:
+      sidebar-width: 260px
+      body-width: 800px
+      margin-width: 250px
+      gutter-width: 1.5rem
+listing:
+  contents:
+    - "notes/*/index.qmd"
+  type: default
+  sort: "date desc"
+  categories: true
+  sort-ui: true
+  filter-ui: true
+  fields: [title, date, categories, description]
+---
+
+A collection of notes and derivations that may (or may not) be useful to some.
