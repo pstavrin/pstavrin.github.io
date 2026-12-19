@@ -1,0 +1,141 @@
+---
+title: "Woodbury Matrix Identity"
+subtitle: "A proof using block matrix inversion"
+description: "Deriving the Woodbury identity as a consequence of block matrix inversion"
+date: "2026-12-19"
+categories:
+  - Linear Algebra
+---
+
+{{< include ../_macros.qmd >}}
+
+The Woodbury matrix identity is a really handy tool to keep in your linear algebra arsenal. For me, the Woodbury identity has been *key* in establishing a lot of results in my work, and has enabled me to push through many technical obstacles and make deep connections between different topics. In this note, I want to show my favorite proof for the Woodbury identity, which has to do with block matrix inversion.
+
+## Woodbury identity
+Below, we state the famous result.
+
+::: {#thm-Woodbury}
+
+## Woodbury matrix identity
+
+Let $\bA\in\R^{n\times n}, \bC\in\R^{\ell\times \ell}, \bU\in\R^{n\times \ell}$, and $\bV\in\R^{\ell\times n}$. The Woodbury matrix identity reads:
+$$
+\begin{align*}
+    (\bA + \bU\bC\bV)^{-1} = \bA^{-1} - \bA^{-1}\bU\big(\bC^{-1} + \bV\bA^{-1}\bU\big)^{-1}\bV\bA^{-1}.
+\end{align*}
+$$
+:::
+
+We may verify the expression in @thm-Woodbury by directly satisfying the definition of the matrix inverse, but there is a much slicker proof that uses block matrix inversion which we discussin the next section.
+
+## Block matrix inversion
+The driving mechanism behind the proof we will provide for @thm-Woodbury is the *block matrix inversion lemma*, which we now derive.
+
+::: {#lem-BlockMatrixInversion}
+
+## block matrix inversion
+
+Consider a block matrix with blocks $\bA\in \R^{n\times n}, \bB\in\R^{n\times \ell}, \bC\in\R^{\ell\times n},\bD\in\R^{\ell\times \ell}$, and assume that $\bA,\bD$ are invertible. Then, we have that:
+$$
+\begin{align*}
+    \begin{bmatrix}
+        \bA & \bB\\
+        \bC & \bD
+    \end{bmatrix}^{-1} = 
+    \begin{bmatrix}
+        \big(\bA - \bB\bD^{-1}\bC\big)^{-1} & -\big(\bA - \bB\bD^{-1}\bC\big)^{-1}\bB\bD^{-1}\\
+        -\bD^{-1}\bC\big(\bA - \bB\bD^{-1}\bC\big)^{-1} & \bD^{-1}  +\bD^{-1}\bC\big(\bA - \bB\bD^{-1}\bC\big)^{-1}\bB\bD^{-1}
+    \end{bmatrix}.
+\end{align*}
+$$
+
+
+:::
+
+
+:::{.proof}
+To find an inverse for the block matrix in question, we must find a block matrix satisfying
+$$
+\begin{align}
+    \begin{bmatrix}
+        \bA & \bB\\
+        \bC & \bD
+    \end{bmatrix}
+    \begin{bmatrix}
+        \boldsymbol{\alpha} & \boldsymbol{\beta}\\
+        \boldsymbol{\gamma} & \boldsymbol{\delta}
+    \end{bmatrix} = 
+    \begin{bmatrix}
+        \bI & \bzero\\
+        \bzero & \bI
+    \end{bmatrix}.
+\end{align}
+$${#eq-block-matrix-inverse-condition}
+By carrying out the block matrix multiplcation in @eq-block-matrix-inverse-condition, we extract the following system of equations:
+$$
+\begin{align}
+    \bA\boldsymbol{\alpha} + \bB\boldsymbol{\gamma} = \bI, && \bA\boldsymbol{\beta}  +\bB\boldsymbol{\delta} = \bzero, && \bC\boldsymbol{\alpha}  +\bD\boldsymbol{\gamma} = \bzero, && \bC\boldsymbol{\beta} + \bD\boldsymbol{\delta} = \bI.
+\end{align}
+$${#eq-block-matrix-inverse-system-of-equations}
+To solve the system appearing in @eq-block-matrix-inverse-system-of-equations, we extract $\boldsymbol{\gamma} = -\bD^{-1}\bC\boldsymbol{\alpha}$, and substitute
+$$
+\begin{align}
+    \bA\boldsymbol{\alpha} - \bB\bD^{-1}\bC\boldsymbol{\alpha} = \bI \Longleftrightarrow \big(\bA - \bB\bD^{-1}\bC\big)\boldsymbol{\alpha} = \bI \Longleftrightarrow \alpha = \big(\bA - \bB\bD^{-1}\bC\big)^{-1},
+\end{align}
+$$
+which also establishes that $\gamma = -\bD^{-1}\bC\big(\bA - \bB\bD^{-1}\bC\big)^{-1}$. From @eq-block-matrix-inverse-system-of-equations, we also extract $\boldsymbol{\delta} = \bD^{-1} - \bD^{-1}\bC\bB$, which allows us to deduce
+$$
+\begin{align*}
+    \bA\boldsymbol{\beta} + \bB\bD^{-1} - \bB\bD^{-1}\bC\boldsymbol{\beta} = \bzero \Longleftrightarrow \big(\bA - \bB\bD^{-1}\bC\big)\boldsymbol{\beta} = -\bB\bD^{-1} \Longleftrightarrow \boldsymbol{\beta} = -\big(\bA - \bB\bD^{-1}\bC\big)^{-1} \bB\bD^{-1},
+\end{align*}
+$$
+which also shows that $\boldsymbol{\delta} = \bD^{-1}  +\bD^{-1}\bC\big(\bA - \bB\bD^{-1}\bC\big)^{-1}\bB\bD^{-1}$, thereby completing the proof.
+:::
+
+::: {#cor-block-matrix-inversion-alt}
+
+## block matric inversion alternative form
+
+@lem-BlockMatrixInversion can also be written in the following equivalent form:
+
+$$
+\begin{align*}
+    \begin{bmatrix}
+        \bA & \bB\\
+        \bC & \bD
+    \end{bmatrix}^{-1} = 
+    \begin{bmatrix}
+       \bA^{-1} + \bA^{-1}\bB\big(\bD - \bC\bA^{-1}\bB\big)^{-1}\bC\bA^{-1} & -\bA^{-1}\bB\big(\bD - \bC\bA^{-1}\bB\big)^{-1}\\
+       -\big(\bD - \bC\bA^{-1}\bB\big)^{-1}\bC\bA^{-1} & \big(\bD - \bC\bA^{-1}\bB\big)^{-1}
+    \end{bmatrix}.
+\end{align*}
+$$
+
+:::
+
+:::{.proof}
+Follow the proof of @lem-BlockMatrixInversion, but work with $\boldsymbol{\alpha} = \bA^{-1} - \bA^{-1}\bB\boldsymbol{\gamma}$ and $\boldsymbol{\beta} = -\bA^{-1}\bB\boldsymbol{\delta}$ instead.
+:::
+
+We will now apply @lem-BlockMatrixInversion and @cor-block-matrix-inversion-alt to a specific block matrix to establish the Woodbury identity (@thm-Woodbury).
+
+## Proof of the Woodbury identity (@thm-Woodbury)
+
+Reinstate the setting of @thm-Woodbury and consider the block matrix
+$$
+\begin{align*}
+    \begin{bmatrix}
+        \bA & \bU \\
+        \bV & -\bC^{-1}
+    \end{bmatrix}.
+\end{align*}
+$$
+Apply both forms of the matrix inversion lemma (@lem-BlockMatrixInversion and @cor-block-matrix-inversion-alt) to the above block matrix and notice that the top left blocks of the resulting expressions yield:
+$$
+\begin{align*}
+    (\bA + \bU\bC\bV)^{-1} = \bA^{-1} - \bA^{-1}\bU\big(\bC^{-1} + \bV\bA^{-1}\bU\big)^{-1}\bV\bA^{-1},
+\end{align*}
+$$
+which is the identity presented in @thm-Woodbury.
+
+
